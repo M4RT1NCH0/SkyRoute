@@ -1,0 +1,142 @@
+<section class="search-section">
+  <h1 class="page-title">Find Your Flight</h1>
+
+  <form [formGroup]="form" (ngSubmit)="onSearch()" class="search-form card">
+    <div class="form-row">
+      <div class="form-group">
+        <label for="origin">Origin</label>
+        <select id="origin" formControlName="origin">
+          <option value="">Select origin</option>
+          @for (airport of airports(); track airport.code) {
+            <option [value]="airport.code">{{ airport.code }} — {{ airport.city }}, {{ airport.country }}</option>
+          }
+        </select>
+        @if (form.get('origin')?.invalid && form.get('origin')?.touched) {
+          <span class="field-error">Origin is required.</span>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="destination">Destination</label>
+        <select id="destination" formControlName="destination">
+          <option value="">Select destination</option>
+          @for (airport of airports(); track airport.code) {
+            <option [value]="airport.code">{{ airport.code }} — {{ airport.city }}, {{ airport.country }}</option>
+          }
+        </select>
+        @if (form.get('destination')?.invalid && form.get('destination')?.touched) {
+          <span class="field-error">Destination is required.</span>
+        }
+        @if (form.errors?.['sameAirport'] && form.get('destination')?.touched) {
+          <span class="field-error">Origin and destination must differ.</span>
+        }
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="departureDate">Departure Date</label>
+        <input id="departureDate" type="date" formControlName="departureDate" [min]="todayISO" />
+        @if (form.get('departureDate')?.errors?.['pastDate']) {
+          <span class="field-error">Date must be today or in the future.</span>
+        }
+        @if (form.get('departureDate')?.errors?.['required'] && form.get('departureDate')?.touched) {
+          <span class="field-error">Departure date is required.</span>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="passengers">Passengers</label>
+        <input id="passengers" type="number" formControlName="passengers" min="1" max="9" />
+        @if (form.get('passengers')?.invalid && form.get('passengers')?.touched) {
+          <span class="field-error">Between 1 and 9 passengers.</span>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="cabinClass">Cabin Class</label>
+        <select id="cabinClass" formControlName="cabinClass">
+          <option value="Economy">Economy</option>
+          <option value="Business">Business</option>
+          <option value="First">First</option>
+        </select>
+      </div>
+    </div>
+
+    <button type="submit" class="btn btn-primary" [disabled]="form.invalid || loading()">
+      @if (loading()) { Searching… } @else { Search Flights }
+    </button>
+  </form>
+
+  @if (errorMessage()) {
+    <div class="alert alert-error">{{ errorMessage() }}</div>
+  }
+
+  @if (loading()) {
+    <div class="loading-indicator">
+      <div class="spinner"></div>
+      <span>Searching all providers…</span>
+    </div>
+  }
+
+  @if (searchResponse() && !loading()) {
+    <div class="results-section">
+      <div class="results-header">
+        <h2>
+          {{ sortedResults().length }} flight{{ sortedResults().length !== 1 ? 's' : '' }} found
+        </h2>
+        <div class="sort-control">
+          <label for="sortKey">Sort by:</label>
+          <select id="sortKey" (change)="onSortChange($event)">
+            <option value="price-asc">Price: Low → High</option>
+            <option value="price-desc">Price: High → Low</option>
+            <option value="duration-asc">Duration: Shortest First</option>
+            <option value="departure-asc">Departure: Earliest First</option>
+          </select>
+        </div>
+      </div>
+
+      @if (sortedResults().length === 0) {
+        <div class="empty-state">
+          <span class="empty-icon">🔍</span>
+          <p>No flights match your search.</p>
+          <p class="empty-sub">Try different dates, airports, or cabin class.</p>
+        </div>
+      } @else {
+        <ul class="flight-list">
+          @for (flight of sortedResults(); track flight.flightNumber + flight.provider) {
+            <li class="flight-card card">
+              <div class="flight-info">
+                <div class="provider-badge">{{ flight.provider }}</div>
+                <div class="flight-number">{{ flight.flightNumber }}</div>
+                <div class="cabin-class">{{ flight.cabinClass }}</div>
+              </div>
+              <div class="flight-route">
+                <span class="airport">{{ flight.origin }}</span>
+                <span class="route-arrow">→</span>
+                <span class="airport">{{ flight.destination }}</span>
+              </div>
+              <div class="flight-times">
+                <div class="time-block">
+                  <div class="time">{{ flight.departureTime | date:'HH:mm' }}</div>
+                  <div class="time-label">{{ flight.departureTime | date:'dd MMM' }}</div>
+                </div>
+                <div class="duration">{{ flight.durationMinutes | duration }}</div>
+                <div class="time-block">
+                  <div class="time">{{ flight.arrivalTime | date:'HH:mm' }}</div>
+                  <div class="time-label">{{ flight.arrivalTime | date:'dd MMM' }}</div>
+                </div>
+              </div>
+              <div class="flight-price">
+                <div class="total-price">{{ flight.totalPrice | money }}</div>
+                <div class="price-label">total</div>
+                <div class="per-person">{{ flight.pricePerPassenger | money }} per person</div>
+              </div>
+              <button class="btn btn-primary" (click)="selectFlight(flight)">Select</button>
+            </li>
+          }
+        </ul>
+      }
+    </div>
+  }
+</section>

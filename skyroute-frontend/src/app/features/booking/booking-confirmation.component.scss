@@ -1,0 +1,65 @@
+.confirmation-section {
+  max-width: 520px;
+  margin: 4rem auto;
+  padding: 0 1rem;
+  text-align: center;
+}
+
+.confirmation-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 3rem 2rem;
+}
+
+.success-icon { font-size: 3.5rem; margin-bottom: 1rem; }
+
+.confirmation-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #1a1a2e;
+  margin-bottom: 0.5rem;
+}
+
+.confirmation-subtitle {
+  color: #6b7280;
+  margin-bottom: 1rem;
+}
+
+.reference-badge {
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: #fff;
+  background: #3b82f6;
+  padding: 0.5rem 2rem;
+  border-radius: 8px;
+  margin-bottom: 2rem;
+  font-family: monospace;
+}
+
+.confirmation-details {
+  width: 100%;
+  background: #f9fafb;
+  border-radius: 8px;
+  padding: 1rem 1.5rem;
+  margin-bottom: 1.5rem;
+
+  .detail-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.4rem 0;
+
+    &:not(:last-child) { border-bottom: 1px solid #e5e7eb; }
+
+    .label { color: #6b7280; font-size: 0.875rem; }
+    .value { font-weight: 600; }
+    .value.total { font-size: 1.1rem; color: #1a1a2e; }
+  }
+}
+
+.confirmation-note {
+  font-size: 0.875rem;
+  color: #6b7280;
+  margin-bottom: 2rem;
+}

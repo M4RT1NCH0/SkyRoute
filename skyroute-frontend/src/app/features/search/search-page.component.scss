@@ -1,0 +1,180 @@
+.search-section {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+.page-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #1a1a2e;
+  margin-bottom: 1.5rem;
+}
+
+.search-form {
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+
+  .form-row {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 180px;
+
+    label {
+      font-weight: 600;
+      font-size: 0.875rem;
+      margin-bottom: 0.3rem;
+      color: #374151;
+    }
+
+    input, select {
+      padding: 0.5rem 0.75rem;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      transition: border-color 0.15s;
+
+      &:focus {
+        outline: none;
+        border-color: #3b82f6;
+        box-shadow: 0 0 0 3px rgba(59,130,246,0.15);
+      }
+    }
+  }
+
+  .field-error {
+    color: #dc2626;
+    font-size: 0.8rem;
+    margin-top: 0.2rem;
+  }
+}
+
+.results-section {
+  .results-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+
+    h2 { font-size: 1.2rem; font-weight: 600; color: #374151; }
+
+    .sort-control {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+
+      label { font-size: 0.875rem; font-weight: 500; }
+      select { padding: 0.4rem 0.6rem; border: 1px solid #d1d5db; border-radius: 6px; }
+    }
+  }
+}
+
+.flight-list {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.flight-card {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.25rem 1.5rem;
+  flex-wrap: wrap;
+
+  .flight-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    min-width: 100px;
+
+    .provider-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #fff;
+      background: #3b82f6;
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+      display: inline-block;
+    }
+
+    .flight-number { font-weight: 600; font-size: 1rem; }
+    .cabin-class { font-size: 0.8rem; color: #6b7280; }
+  }
+
+  .flight-route {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.25rem;
+    font-weight: 700;
+    min-width: 120px;
+
+    .route-arrow { color: #9ca3af; }
+  }
+
+  .flight-times {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex: 1;
+
+    .time-block {
+      text-align: center;
+      .time { font-size: 1.1rem; font-weight: 600; }
+      .time-label { font-size: 0.75rem; color: #6b7280; }
+    }
+
+    .duration {
+      font-size: 0.85rem;
+      color: #6b7280;
+      white-space: nowrap;
+    }
+  }
+
+  .flight-price {
+    text-align: right;
+    min-width: 140px;
+
+    .total-price {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #1a1a2e;
+    }
+
+    .price-label { font-size: 0.75rem; color: #6b7280; text-transform: uppercase; letter-spacing: 0.05em; }
+    .per-person { font-size: 0.85rem; color: #6b7280; margin-top: 0.15rem; }
+  }
+}
+
+.loading-indicator {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  justify-content: center;
+  padding: 3rem;
+  color: #6b7280;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 4rem 2rem;
+  color: #6b7280;
+
+  .empty-icon { font-size: 3rem; display: block; margin-bottom: 1rem; }
+  p { font-size: 1.1rem; margin: 0; }
+  .empty-sub { font-size: 0.9rem; margin-top: 0.5rem; }
+}

@@ -1,0 +1,31 @@
+<section class="confirmation-section">
+  @if (confirmation) {
+    <div class="confirmation-card card">
+      <div class="success-icon">✅</div>
+      <h1 class="confirmation-title">Booking Confirmed!</h1>
+      <p class="confirmation-subtitle">Your booking reference is:</p>
+      <div class="reference-badge">{{ confirmation.bookingReference }}</div>
+
+      <div class="confirmation-details">
+        <div class="detail-row">
+          <span class="label">Total Paid</span>
+          <span class="value total">{{ confirmation.totalPrice | money }}</span>
+        </div>
+        <div class="detail-row">
+          <span class="label">Currency</span>
+          <span class="value">{{ confirmation.currency }}</span>
+        </div>
+        <div class="detail-row">
+          <span class="label">Booked At</span>
+          <span class="value">{{ confirmation.createdAt | date:'dd MMM yyyy, HH:mm' }} UTC</span>
+        </div>
+      </div>
+
+      <p class="confirmation-note">
+        Please save your booking reference. You'll need it to manage your reservation.
+      </p>
+
+      <a routerLink="/search" class="btn btn-primary">Search More Flights</a>
+    </div>
+  }
+</section>

@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dotnet new *)",
+      "Bash(dotnet sln *)",
+      "Bash(dotnet add *)",
+      "Bash(mkdir -p c:/Users/graci/Workspace/SkyRoute/SkyRoute.Domain/Entities c:/Users/graci/Workspace/SkyRoute/SkyRoute.Domain/Enums)",
+      "Bash(rm c:/Users/graci/Workspace/SkyRoute/SkyRoute.Domain/Class1.cs c:/Users/graci/Workspace/SkyRoute/SkyRoute.Application/Class1.cs c:/Users/graci/Workspace/SkyRoute/SkyRoute.Infrastructure/Class1.cs)",
+      "Bash(dotnet build *)",
+      "Bash(dotnet test *)",
+      "Bash(npx -y @angular/cli@latest new skyroute-frontend --routing --style=scss --skip-git --skip-tests --standalone)",
+      "Bash(npx ng *)"
+    ]
+  }
+}
